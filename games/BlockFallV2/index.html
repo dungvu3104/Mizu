@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Block Fall V2</title>
+    <title>Unity Web Player | Block Fall V2</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=1080 height=2340 tabindex="-1"></canvas>
+      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
         <div id="unity-logo"></div>
         <div id="unity-progress-bar-empty">
@@ -52,17 +52,17 @@
       }
 
       var buildUrl = "Build";
-      var buildVersion = "20261201-v2";
-      var loaderUrl = buildUrl + "/000_bLOCKwALLnEW.loader.js?v=" + buildVersion;
+      var buildVersion = "20261201-v3";
+      var loaderUrl = buildUrl + "/Build.loader.js?v=" + buildVersion;
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/000_bLOCKwALLnEW.data?v=" + buildVersion,
-        frameworkUrl: buildUrl + "/000_bLOCKwALLnEW.framework.js?v=" + buildVersion,
-        codeUrl: buildUrl + "/000_bLOCKwALLnEW.wasm?v=" + buildVersion,
+        dataUrl: buildUrl + "/Build.data?v=" + buildVersion,
+        frameworkUrl: buildUrl + "/Build.framework.js?v=" + buildVersion,
+        codeUrl: buildUrl + "/Build.wasm?v=" + buildVersion,
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Block Fall V2",
-        productVersion: "0.1.0",
+        productVersion: "0.1.3",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
@@ -105,8 +105,8 @@
 
       } else {
         // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "1080px";
-        canvas.style.height = "2340px";
+        canvas.style.width = "960px";
+        canvas.style.height = "600px";
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
