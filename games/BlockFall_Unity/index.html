@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | BounceBlast3D</title>
+    <title>Block Fall</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
@@ -20,7 +20,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">BounceBlast3D</div>
+        <div id="unity-build-title">Block Fall</div>
       </div>
     </div>
     <script>
@@ -52,15 +52,16 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/BlockFall_Unity.loader.js";
+      var buildVersion = "20261201";
+      var loaderUrl = buildUrl + "/BlockFall_Unity.loader.js?v=" + buildVersion;
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/BlockFall_Unity.data.br",
-        frameworkUrl: buildUrl + "/BlockFall_Unity.framework.js.br",
-        codeUrl: buildUrl + "/BlockFall_Unity.wasm.br",
+        dataUrl: buildUrl + "/BlockFall_Unity.data?v=" + buildVersion,
+        frameworkUrl: buildUrl + "/BlockFall_Unity.framework.js?v=" + buildVersion,
+        codeUrl: buildUrl + "/BlockFall_Unity.wasm?v=" + buildVersion,
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
-        productName: "BounceBlast3D",
+        productName: "Block Fall",
         productVersion: "0.1.0",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
