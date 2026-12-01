@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | BounceBlast3D</title>
+    <title>Block Fall</title>
   </head>
   <body style="text-align: center; padding: 0; border: 0; margin: 0;">
     <canvas id="unity-canvas" width=1080 height=2340 tabindex="-1" style="width: 1080px; height: 2340px; background: #231F20"></canvas>
-    <script src="Build/BlockFall_Unity.loader.js"></script>
+    <script src="Build/BlockFall_Unity.loader.js?v=20261201"></script>
     <script>
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
         // Mobile device style: fill the whole browser client area with the game canvas:
@@ -27,12 +27,12 @@
 
       createUnityInstance(document.querySelector("#unity-canvas"), {
         arguments: [],
-        dataUrl: "Build/BlockFall_Unity.data.br",
-        frameworkUrl: "Build/BlockFall_Unity.framework.js.br",
-        codeUrl: "Build/BlockFall_Unity.wasm.br",
+        dataUrl: "Build/BlockFall_Unity.data?v=20261201",
+        frameworkUrl: "Build/BlockFall_Unity.framework.js?v=20261201",
+        codeUrl: "Build/BlockFall_Unity.wasm?v=20261201",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
-        productName: "BounceBlast3D",
+        productName: "Block Fall",
         productVersion: "0.1.0",
         // matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
         // devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
