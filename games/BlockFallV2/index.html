@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | Block Fall V2</title>
+    <title>Unity Web Player | BlockFall</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
@@ -20,7 +20,7 @@
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
         <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">Block Fall V2</div>
+        <div id="unity-build-title">BlockFall</div>
       </div>
     </div>
     <script>
@@ -52,16 +52,15 @@
       }
 
       var buildUrl = "Build";
-      var buildVersion = "20261201-v3";
-      var loaderUrl = buildUrl + "/Build.loader.js?v=" + buildVersion;
+      var loaderUrl = buildUrl + "/BlockFall.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Build.data?v=" + buildVersion,
-        frameworkUrl: buildUrl + "/Build.framework.js?v=" + buildVersion,
-        codeUrl: buildUrl + "/Build.wasm?v=" + buildVersion,
+        dataUrl: buildUrl + "/BlockFall.data.br",
+        frameworkUrl: buildUrl + "/BlockFall.framework.js.br",
+        codeUrl: buildUrl + "/BlockFall.wasm.br",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
-        productName: "Block Fall V2",
+        productName: "BlockFall",
         productVersion: "0.1.3",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
