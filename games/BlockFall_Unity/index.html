@@ -103,9 +103,25 @@
 
 
       } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
-        canvas.style.width = "1080px";
-        canvas.style.height = "2340px";
+        // Desktop style: keep phone aspect ratio and scale it to fit the viewport.
+        var unityContainer = document.querySelector("#unity-container");
+        var unityFooter = document.querySelector("#unity-footer");
+        var baseWidth = 1080;
+        var baseHeight = 2340;
+
+        function fitCanvasToDesktopViewport() {
+          var footerHeight = unityFooter ? unityFooter.offsetHeight : 0;
+          var viewportWidth = Math.max(window.innerWidth - 24, 320);
+          var viewportHeight = Math.max(window.innerHeight - footerHeight - 24, 320);
+          var scale = Math.min(viewportWidth / baseWidth, viewportHeight / baseHeight);
+
+          canvas.style.width = Math.floor(baseWidth * scale) + "px";
+          canvas.style.height = Math.floor(baseHeight * scale) + "px";
+          unityContainer.style.width = canvas.style.width;
+        }
+
+        fitCanvasToDesktopViewport();
+        window.addEventListener("resize", fitCanvasToDesktopViewport);
       }
 
       document.querySelector("#unity-loading-bar").style.display = "block";
