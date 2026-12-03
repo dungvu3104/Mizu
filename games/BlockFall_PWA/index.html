@@ -12,10 +12,12 @@
     <div id="unity-container" class="unity-desktop">
       <canvas id="unity-canvas" width=1080 height=2340 tabindex="-1"></canvas>
       <div id="unity-loading-bar">
+        <div id="unity-loading-title">Loading BlockFall...</div>
         <div id="unity-logo"></div>
         <div id="unity-progress-bar-empty">
           <div id="unity-progress-bar-full"></div>
         </div>
+        <div id="unity-loading-percent">0%</div>
       </div>
       <div id="unity-warning"> </div>
     </div>
@@ -30,6 +32,7 @@
       var canvas = document.querySelector("#unity-canvas");
       var loadingBar = document.querySelector("#unity-loading-bar");
       var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var loadingPercent = document.querySelector("#unity-loading-percent");
       var warningBanner = document.querySelector("#unity-warning");
 
       // Shows a temporary message banner/ribbon for a few seconds, or
@@ -113,12 +116,14 @@
 
 
       loadingBar.style.display = "block";
+      loadingPercent.textContent = "0%";
 
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           progressBarFull.style.width = 100 * progress + "%";
+          loadingPercent.textContent = Math.round(progress * 100) + "%";
         }).then((unityInstance) => {
           loadingBar.style.display = "none";
         }).catch((message) => {
