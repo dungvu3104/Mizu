@@ -24,7 +24,15 @@
     <script>
       window.addEventListener("load", function () {
         if ("serviceWorker" in navigator) {
-          navigator.serviceWorker.register("ServiceWorker.js").catch(function (e) { console.warn("Service worker not registered", e); });
+          var hadController = !!navigator.serviceWorker.controller;
+          var reloaded = false;
+          navigator.serviceWorker.addEventListener("controllerchange", function () {
+            // A new version took over: reload once so the new game shows.
+            if (hadController && !reloaded) { reloaded = true; window.location.reload(); }
+          });
+          navigator.serviceWorker.register("ServiceWorker.js", { updateViaCache: "none" })
+            .then(function (reg) { reg.update(); })
+            .catch(function (e) { console.warn("Service worker not registered", e); });
         }
       });
 
