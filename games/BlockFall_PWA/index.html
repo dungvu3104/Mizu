@@ -24,7 +24,7 @@
     <script>
       window.addEventListener("load", function () {
         if ("serviceWorker" in navigator) {
-          navigator.serviceWorker.register("ServiceWorker.js");
+          navigator.serviceWorker.register("ServiceWorker.js").catch(function (e) { console.warn("Service worker not registered", e); });
         }
       });
 
@@ -69,7 +69,7 @@
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "BlockFall",
-        productVersion: "0.1.7",
+        productVersion: "0.1.8",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);

@@ -1,4 +1,4 @@
-const cacheName = "DefaultCompany-BlockFall-0.1.7-pwa2";
+const cacheName = "DefaultCompany-BlockFall-0.1.8-pwa1";
 const contentToCache = [
     "Build/BlockFall_PWA.loader.js",
   "Build/BlockFall_PWA.framework.js",

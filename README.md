@@ -11,7 +11,7 @@ games/
   camera-snap/      index.html, style.css, script.js
   crumble/          index.html
   drain/            index.html
-  BlockFall_Unity/  Unity WebGL build
+  BlockFall_PWA/    Unity WebGL build (PWA, uncompressed for GitHub Pages)
 ```
 
 Plain HTML, CSS and JavaScript, no build step. The two cat games load three.js from cdnjs.
