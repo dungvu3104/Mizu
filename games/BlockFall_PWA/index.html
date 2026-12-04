@@ -77,7 +77,7 @@
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "BlockFall",
-        productVersion: "0.1.8",
+        productVersion: "0.1.9",
         showBanner: unityShowBanner,
         // errorHandler: function(err, url, line) {
         //    alert("error " + err + " occurred at line " + line);
@@ -104,6 +104,9 @@
         canvas.className = "unity-mobile";
       } else {
         // Desktop style: keep phone aspect ratio and scale it to fit the viewport.
+        // The phone layout is shown small here, so draw at least 2 pixels per screen pixel and let the browser
+        // shrink it: text, UI and cube edges stay smooth instead of blurry / jagged.
+        config.devicePixelRatio = Math.max(window.devicePixelRatio || 1, 2);
         var baseWidth = 1080;
         var baseHeight = 2340;
 
